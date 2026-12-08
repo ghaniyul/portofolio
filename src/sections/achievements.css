@@ -1,0 +1,303 @@
+.ach__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.ach__title-main {
+  font-size: clamp(4rem, 13vw, 11rem);
+}
+.ach__title-main .split-parent {
+  line-height: 0.88;
+  padding-bottom: 0.04em;
+}
+.ach__note {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+.ach__note span {
+  color: var(--ink);
+}
+
+/* ---------- Stage ---------- */
+.ach__stage {
+  position: relative;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.ach__entries {
+  display: grid;
+  gap: clamp(72px, 10vw, 120px);
+}
+.ach__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.ach__media {
+  position: relative;
+  padding: 10px;
+}
+.ach__frame {
+  aspect-ratio: 1600 / 1131;
+  width: 100%;
+}
+.ach__frame .tilted-card {
+  width: 100% !important;
+  height: 100% !important;
+}
+.ach__frame .tilted-card__body {
+  width: 100% !important;
+  height: 100% !important;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+.ach__frame .tilted-card[data-interactive]:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 6px;
+}
+/* Achievements without a certificate stay empty on purpose (owner's request). */
+.ach__frame--empty {
+  background: var(--paper-2);
+  border: 2px dashed #b9b8b1;
+  border-radius: 4px;
+}
+.ach__badge {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  z-index: 3;
+  padding: 5px 10px;
+  background: var(--red);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(3deg);
+}
+
+.ach__info {
+  min-width: 0;
+}
+.ach__rank {
+  margin-top: 10px;
+  font-size: clamp(3rem, 6.4vw, 5.6rem);
+}
+.ach__name {
+  margin-top: 6px;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--red-ink);
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 80;
+}
+.ach__desc {
+  margin-top: 16px;
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.ach__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.ach__meta dt {
+  font-size: 0.66rem;
+}
+.ach__meta dd {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ach__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+.ach__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ach__tags li {
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ach__team {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+/* ---------- Pinned mode (desktop) ---------- */
+.ach.is-pinned .ach__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  max-height: calc(100svh - 120px);
+}
+.ach.is-pinned .ach__entries {
+  display: grid;
+  gap: 0;
+}
+.ach.is-pinned .ach__entry {
+  grid-area: 1 / 1;
+}
+.ach.is-pinned .ach__entry:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
+}
+/* Cap the frame by viewport height but keep the certificate's 1600/1131 ratio. */
+.ach.is-pinned .ach__frame {
+  width: min(100%, calc((100svh - 240px) * 1.4147));
+}
+
+.ach__nav {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 14px 14px;
+}
+.ach__count {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variation-settings: 'wdth' 62;
+  font-weight: 800;
+}
+.ach__count-mask {
+  display: inline-block;
+  overflow: hidden;
+  font-size: 3rem;
+  line-height: 1;
+}
+.ach__count-now {
+  display: inline-block;
+}
+.ach__count-total {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.ach__bar {
+  position: relative;
+  width: 2px;
+  background: var(--line);
+}
+.ach__bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--ease-out);
+}
+.ach__dots {
+  display: grid;
+  gap: 2px;
+}
+.ach__dot {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  text-align: left;
+  border-radius: 6px;
+  color: var(--ink-3);
+  transition: color 0.25s, background-color 0.25s, transform 0.4s var(--ease-out);
+}
+.ach__dot-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+.ach__dot-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ach__dot:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+  transform: translateX(4px);
+}
+.ach__dot.is-active {
+  color: var(--ink);
+}
+.ach__dot.is-active .ach__dot-num {
+  color: var(--red-ink);
+}
+
+/* ---------- Certificate dialog ---------- */
+.cert-dialog {
+  width: min(1100px, 94vw);
+  max-height: 92svh;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: visible;
+}
+.cert-dialog::backdrop {
+  background: rgba(14, 14, 14, 0.72);
+}
+.cert-dialog img {
+  width: 100%;
+  height: auto;
+  max-height: calc(92svh - 4px);
+  object-fit: contain;
+}
+.cert-dialog__close {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  transition: background-color 0.25s, transform 0.3s var(--ease-out);
+}
+.cert-dialog__close:hover {
+  background: var(--red);
+  transform: rotate(90deg);
+}
+
+/* ---------- Tablet and phone: plain list ---------- */
+@media (max-width: 959px) {
+  .ach__entry {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .cert-dialog__close {
+    top: 8px;
+    right: 8px;
+  }
+}

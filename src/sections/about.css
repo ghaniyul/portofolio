@@ -1,0 +1,249 @@
+.about {
+  overflow: hidden;
+  isolation: isolate;
+}
+.about__waves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.about__headline {
+  margin-top: 14px;
+  min-height: 2.1em;
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Profile row ---------- */
+.about__profile {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.about__avatar {
+  flex: none;
+  width: clamp(96px, 12vw, 132px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+  object-fit: cover;
+}
+.about__name {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.about__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(22px, 3vw, 40px);
+  margin: 12px 0 0;
+}
+.about__stat dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+}
+.about__stat dd {
+  margin: 2px 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+}
+
+.about__bio {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+  margin-top: 28px;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.2vw, 1.075rem);
+  line-height: 1.75;
+}
+
+/* ---------- Currently ---------- */
+.about__now {
+  margin-top: clamp(36px, 5vw, 60px);
+}
+.about__now-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px clamp(20px, 3vw, 36px);
+  margin-top: 14px;
+}
+.about__now-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.about__now-item strong {
+  display: block;
+  font-weight: 700;
+}
+.about__now-item span span {
+  color: var(--ink-2);
+}
+.about__now-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  transition: background-color 0.3s, color 0.3s, transform 0.5s var(--ease-out);
+}
+.about__now-item:hover .about__now-icon {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(-12deg);
+}
+
+/* ---------- Education timeline ---------- */
+.about__side {
+  display: grid;
+  gap: clamp(48px, 6vw, 72px);
+  padding-top: 10px;
+}
+.edu__track {
+  position: relative;
+  margin-top: 22px;
+}
+.edu__line {
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--ink);
+  transform-origin: 50% 0;
+}
+.edu__list {
+  display: grid;
+  gap: 34px;
+}
+.edu__item {
+  position: relative;
+  padding-left: 40px;
+}
+.edu__dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.edu__item.is-current .edu__dot {
+  background: var(--red);
+  border-color: var(--red);
+}
+.edu__period {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.edu__item.is-current .edu__period {
+  color: var(--red-ink);
+}
+.edu__school {
+  margin-top: 6px;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.edu__degree {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+.edu__place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+/* ---------- Trait stack ---------- */
+.about__traits-label {
+  margin-bottom: 18px;
+}
+.about__stack {
+  width: min(300px, 80%);
+  aspect-ratio: 5 / 3.4;
+  margin-left: 18px;
+}
+.trait-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+.trait-card .eyebrow {
+  font-size: 0.68rem;
+}
+.trait-card__word {
+  font-variation-settings: 'wdth' 80;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.stack-card[data-top] .trait-card {
+  background: var(--ink);
+  color: var(--paper);
+}
+.stack-card[data-top] .trait-card .eyebrow {
+  color: #b9b8b1;
+}
+
+@media (max-width: 999px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+  .about__side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (max-width: 639px) {
+  .about__side {
+    grid-template-columns: 1fr;
+  }
+  .about__profile {
+    align-items: flex-start;
+  }
+  .about__now-list {
+    flex-direction: column;
+  }
+  .about__stack {
+    margin-inline: auto;
+  }
+}

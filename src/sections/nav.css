@@ -1,0 +1,169 @@
+.nav {
+  position: fixed;
+  top: clamp(10px, 2vw, 18px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+/* The only blurred surface on the page: it floats over moving content. */
+.nav__bar {
+  pointer-events: auto;
+  max-width: 1180px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(14, 14, 14, 0.08);
+  box-shadow: 0 12px 32px -18px rgba(14, 14, 14, 0.35);
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-right: 6px;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.nav__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  transition: transform 0.5s var(--ease-out), background-color 0.3s;
+}
+.nav__brand:hover .nav__mark {
+  transform: rotate(-8deg) scale(1.06);
+  background: var(--red);
+}
+.nav__name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Links: four stops on the same page ---------- */
+.nav__links-wrap {
+  position: relative;
+  margin-left: auto;
+}
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  border-radius: 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+.nav__link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-2);
+  border-radius: 10px;
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--ink);
+}
+.nav__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: var(--red);
+}
+
+/* ---------- Pause / play for looping motion ---------- */
+.nav__icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+}
+.nav__icon-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.nav__icon-btn[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+.nav__icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* Small screens: the four links stay visible, the name steps aside. */
+@media (max-width: 719px) {
+  .nav__name {
+    display: none;
+  }
+  .nav__bar {
+    gap: 6px;
+    padding: 6px;
+  }
+  .nav__link {
+    padding: 0 9px;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+}
+/* Narrow phones: Home already returns to the top, so the mark gives its room to the links. */
+@media (max-width: 399px) {
+  .nav__brand {
+    display: none;
+  }
+  .nav__links-wrap {
+    margin-left: 0;
+  }
+  .nav__link {
+    padding: 0 7px;
+    letter-spacing: 0.04em;
+  }
+}
